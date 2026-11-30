@@ -10,7 +10,7 @@ An interactive **Power BI** sales dashboard built on a **3M+ row** sales dataset
 
 | Gross Sales | Discount Value | Net Sales | Quantity Sold |
 |:---:|:---:|:---:|:---:|
-| **$217.6M** | **$13.6M** | **$204.0M** | **6M** |
+| **$217.6M** | **$27.2M** | **$190.4M** | **6M** |
 
 ---
 
@@ -28,9 +28,9 @@ An interactive **Power BI** sales dashboard built on a **3M+ row** sales dataset
 
 ### Key findings
 
-- **Bikes dominate**: $158.7M of $204.0M net sales (~78%), followed by Clothing ($24.3M), Accessories ($13.0M) and Components ($8.0M).
-- **Sales are flat year over year**: $67.9M (2016), $68.1M (2017), $68.0M (2018).
-- **Discounts cost ~6.25%** of gross sales ($13.6M of $217.6M).
+- **Bikes dominate**: $148.1M of $190.4M net sales (~78%), followed by Clothing ($22.6M), Accessories ($12.1M) and Components ($7.5M).
+- **Sales are flat year over year**: $63.38M (2016), $63.55M (2017), $63.47M (2018).
+- **Discounts cost ~12.5%** of gross sales ($27.2M of $217.6M).
 
 ---
 
@@ -70,7 +70,7 @@ Star schema with one fact table and two dimension tables, plus a measures table.
 ```DAX
 Gross Sales = SUMX(SalesT, SalesT[Quantity] * RELATED('Product'[Price]))
 
-Dic Value   = SUMX(SalesT, SalesT[Discount] * RELATED('Product'[Price]))
+Dic Value   = SUMX(SalesT, SalesT[Discount] * SalesT[Quantity] * RELATED('Product'[Price]))
 
 Net Sales   = [Gross Sales] - [Dic Value]
 
